@@ -18,6 +18,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import br.com.useblu.oceands.R
+import br.com.useblu.oceands.ui.compose.OceanBorderWidth
 import br.com.useblu.oceands.ui.compose.OceanColors
 import br.com.useblu.oceands.ui.compose.OceanSpacing
 
@@ -109,7 +110,7 @@ fun StepCircle(
             modifier = Modifier
                 .size(12.dp)
                 .border(
-                    width = 2.dp,
+                    width = OceanBorderWidth.Thin.value,
                     color = color,
                     shape = CircleShape
                 )

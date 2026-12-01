@@ -31,6 +31,7 @@ import br.com.useblu.oceands.model.chart.OceanChartItem
 import br.com.useblu.oceands.model.chart.OceanChartModel
 import br.com.useblu.oceands.ui.compose.OceanBorderRadius
 import br.com.useblu.oceands.ui.compose.OceanColors
+import br.com.useblu.oceands.ui.compose.OceanOpacity
 import br.com.useblu.oceands.ui.compose.OceanSpacing
 import br.com.useblu.oceands.ui.compose.OceanTextStyle
 import br.com.useblu.oceands.ui.compose.borderBackground
@@ -292,7 +293,7 @@ fun OceanChartLegendItem(
     onClick: () -> Unit,
     model: OceanChartItem
 ) {
-    val alpha = if (model.selected) 1f else 0.4f
+    val alpha = if (model.selected) 1f else OceanOpacity.Medium.value
 
     Row(
         modifier = Modifier

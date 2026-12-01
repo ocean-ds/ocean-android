@@ -26,6 +26,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import br.com.useblu.oceands.model.compose.OceanTabItemModel
 import br.com.useblu.oceands.ui.compose.OceanButtonStyle
+import br.com.useblu.oceands.ui.compose.OceanSpacing
 import br.com.useblu.oceands.utils.OceanIcons
 import kotlinx.coroutines.launch
 
@@ -33,7 +34,7 @@ private val sections = mutableListOf<@Composable () -> Unit>(
     {
         Column {
             for (item in 0..15) {
-                Text(text = "Texto $item", modifier = Modifier.padding(8.dp))
+                Text(text = "Texto $item", modifier = Modifier.padding(OceanSpacing.xxs))
             }
         }
     },
@@ -47,7 +48,7 @@ private val sections = mutableListOf<@Composable () -> Unit>(
     {
         Column {
             for (item in 0..30) {
-                Text(text = "Texto $item", modifier = Modifier.padding(8.dp))
+                Text(text = "Texto $item", modifier = Modifier.padding(OceanSpacing.xxs))
             }
         }
     },

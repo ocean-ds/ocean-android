@@ -27,6 +27,7 @@ import br.com.useblu.oceands.components.compose.transactionlist.TransactionListM
 import br.com.useblu.oceands.ui.compose.OceanBorderRadius
 import br.com.useblu.oceands.ui.compose.OceanColors
 import br.com.useblu.oceands.ui.compose.OceanFontFamily
+import br.com.useblu.oceands.ui.compose.OceanFontSize
 import br.com.useblu.oceands.ui.compose.OceanSpacing
 import br.com.useblu.oceands.ui.compose.OceanTextStyle
 import br.com.useblu.oceands.utils.OceanIcons
@@ -159,7 +160,7 @@ fun OceanTransactionFooter(
                 OceanText(
                     total.label,
                     style = OceanTextStyle.paragraph.copy(
-                        fontSize = 16.sp,
+                        fontSize = OceanFontSize.xs,
                         lineHeight = 24.sp,
                         fontFamily = OceanFontFamily.BaseBold,
                         color = OceanColors.interfaceDarkDeep
@@ -169,7 +170,7 @@ fun OceanTransactionFooter(
                 OceanText(
                     total.value,
                     style = OceanTextStyle.paragraph.copy(
-                        fontSize = 16.sp,
+                        fontSize = OceanFontSize.xs,
                         lineHeight = 24.sp,
                         fontFamily = OceanFontFamily.BaseBold,
                         color = OceanColors.interfaceDarkDeep
@@ -238,7 +239,7 @@ private fun footerNotice(
                         text = title,
                         modifier = Modifier.testTag(FOOTER_NOTICE_TITLE_TAG),
                         style = OceanTextStyle.paragraph.copy(
-                            fontSize = 14.sp,
+                            fontSize = OceanFontSize.xxs,
                             lineHeight = 18.48.sp,
                             fontFamily = OceanFontFamily.BaseExtraBold,
                             color = OceanColors.interfaceDarkDeep
@@ -248,7 +249,7 @@ private fun footerNotice(
                 OceanText(
                     text = notice.description,
                     style = OceanTextStyle.caption.copy(
-                        fontSize = 12.sp,
+                        fontSize = OceanFontSize.xxxs,
                         lineHeight = 18.sp,
                         fontFamily = OceanFontFamily.BaseRegular,
                         color = OceanColors.interfaceDarkDeep

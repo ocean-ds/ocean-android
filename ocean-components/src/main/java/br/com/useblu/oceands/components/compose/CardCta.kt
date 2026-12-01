@@ -20,12 +20,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import br.com.useblu.oceands.model.OceanBadgeType
 import br.com.useblu.oceands.ui.compose.OceanBorderRadius
 import br.com.useblu.oceands.ui.compose.OceanBorderWidth
 import br.com.useblu.oceands.ui.compose.OceanColors
 import br.com.useblu.oceands.ui.compose.OceanFontFamily
+import br.com.useblu.oceands.ui.compose.OceanFontSize
 import br.com.useblu.oceands.ui.compose.OceanSpacing
 import br.com.useblu.oceands.utils.OceanIcons
 
@@ -76,7 +76,7 @@ fun CardCta(
             ),
             shape = OceanBorderRadius.SM.bottomCorners.shape(),
             border = BorderStroke(
-                width = 1.dp,
+                width = OceanBorderWidth.Hairline.value,
                 color = OceanColors.interfaceLightDown
             ),
             onClick = { actionClick?.invoke() },
@@ -94,7 +94,7 @@ fun CardCta(
                         text = actionTitle,
                         color = OceanColors.brandPrimaryPure,
                         fontFamily = OceanFontFamily.BaseBold,
-                        fontSize = 14.sp,
+                        fontSize = OceanFontSize.xxs,
                         modifier = Modifier
                             .weight(1f)
                             .padding(horizontal = OceanSpacing.xs)

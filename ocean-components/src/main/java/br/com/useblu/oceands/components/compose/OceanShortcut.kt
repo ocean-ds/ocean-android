@@ -25,6 +25,7 @@ import androidx.compose.ui.unit.dp
 import br.com.useblu.oceands.model.OceanBadgeType
 import br.com.useblu.oceands.model.OceanTagType
 import br.com.useblu.oceands.ui.compose.OceanBorderRadius
+import br.com.useblu.oceands.ui.compose.OceanBorderWidth
 import br.com.useblu.oceands.ui.compose.OceanColors
 import br.com.useblu.oceands.ui.compose.OceanSpacing
 import br.com.useblu.oceands.ui.compose.OceanTextStyle
@@ -257,7 +258,7 @@ fun OceanShortcut(
         modifier = modifier.fillMaxHeight(),
         shape = OceanBorderRadius.SM.allCorners.shape(),
         border = BorderStroke(
-            width = 1.dp,
+            width = OceanBorderWidth.Hairline.value,
             color = borderColor
         ),
         colors = CardDefaults.cardColors(

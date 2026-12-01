@@ -87,7 +87,7 @@
                 android:includeFontPadding="false"
                 android:fontFamily="@font/font_family_base_extrabold"
                 android:textColor="@{type != OceanBadgeType.PRIMARY_INVERTED ? @color/ocean_color_interface_light_pure : @color/ocean_color_brand_primary_pure}"
-                android:textSize="10sp"
+                android:textSize="@dimen/ocean_font_size_xxxxs"
                 app:ocean_visible_or_gone="@{text != null}"
                 app:badge_text="@{text}"
                 tools:text="1"

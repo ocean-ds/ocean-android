@@ -29,7 +29,8 @@ fun OceanTransactionListReadOnly(
     icon: OceanIconModel? = null,
     showDivider: Boolean = true,
     iconColor: TransactionListIconColor = TransactionListIconColor.Default,
-    density: TransactionListDensity = TransactionListDensity.Default
+    density: TransactionListDensity = TransactionListDensity.Default,
+    captionLayout: TransactionListCaptionLayout = TransactionListCaptionLayout.Inline
 ) {
     Column(modifier = Modifier.background(OceanColors.interfaceLightPure).then(modifier)) {
         TransactionListMainRow(
@@ -38,7 +39,8 @@ fun OceanTransactionListReadOnly(
             icon = icon,
             state = state,
             iconColor = iconColor,
-            density = density
+            density = density,
+            captionLayout = captionLayout
         )
 
         if (showDivider) {

@@ -31,6 +31,8 @@ class TransactionListReadOnlyActivity : AppCompatActivity() {
 @Preview
 @Composable
 private fun TransactionListReadOnlySamples() = SamplesScreen {
+    TransactionListCaptionLayoutSamples()
+
     SampleSection("Long text")
     OceanTransactionListReadOnly(
         content = TransactionListSamples.longContent(),

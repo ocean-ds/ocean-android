@@ -44,6 +44,7 @@ import br.com.useblu.oceands.components.compose.transactionlist.OceanTransaction
 import br.com.useblu.oceands.components.compose.transactionlist.OceanTransactionListPosition
 import br.com.useblu.oceands.components.compose.transactionlist.OceanTransactionListState
 import br.com.useblu.oceands.components.compose.transactionlist.TrailingChevron
+import br.com.useblu.oceands.components.compose.transactionlist.TransactionListCaptionLayout
 import br.com.useblu.oceands.components.compose.transactionlist.TransactionListDensity
 import br.com.useblu.oceands.components.compose.transactionlist.TransactionListIconColor
 import br.com.useblu.oceands.components.compose.transactionlist.TransactionListMainRow
@@ -239,6 +240,11 @@ fun OceanTransactionListExpandable(
  * @param iconColor color of the parent's leading [icon] (children use their own
  *   [OceanTransactionListChildItem.iconColor], `Interface/Light/Down` by default); disabled always uses `Interface/Light/Deep` and the
  *   `tint` of [OceanIconModel] is ignored.
+ * @param captionLayout applies to the parent only (the [items] do not change):
+ *   [TransactionListCaptionLayout.Inline] (default) keeps the caption of [content] in the text
+ *   column, up to two lines; [TransactionListCaptionLayout.FullWidth] moves it to a row of its own
+ *   below the parent row, whole, wrapping and selectable (tapping it still toggles the item), and
+ *   the end side shows only the value: the `tag` and the `additionalData` of [amount] are not drawn.
  */
 @Suppress("LongParameterList", "kotlin:S107")
 @Composable
@@ -255,7 +261,8 @@ fun OceanTransactionListExpandable(
     startExpanded: Boolean = false,
     onExpandedChange: (Boolean) -> Unit = {},
     iconColor: TransactionListIconColor = TransactionListIconColor.Default,
-    density: TransactionListDensity = TransactionListDensity.Default
+    density: TransactionListDensity = TransactionListDensity.Default,
+    captionLayout: TransactionListCaptionLayout = TransactionListCaptionLayout.Inline
 ) {
     var isExpanded by rememberSaveable { mutableStateOf(startExpanded) }
     val interactionSource = remember { MutableInteractionSource() }
@@ -294,7 +301,8 @@ fun OceanTransactionListExpandable(
                 state = state,
                 isExpanded = isExpanded,
                 iconColor = iconColor,
-                density = density
+                density = density,
+                captionLayout = captionLayout
             )
         }
 
@@ -363,7 +371,8 @@ private fun OceanTransactionListParentRow(
     state: OceanTransactionListState,
     isExpanded: Boolean,
     iconColor: TransactionListIconColor,
-    density: TransactionListDensity
+    density: TransactionListDensity,
+    captionLayout: TransactionListCaptionLayout
 ) {
     TransactionListMainRow(
         content = content,
@@ -372,6 +381,7 @@ private fun OceanTransactionListParentRow(
         state = state,
         iconColor = iconColor,
         density = density,
+        captionLayout = captionLayout,
         trailing = {
             TrailingChevron(
                 enabled = state == OceanTransactionListState.Default,

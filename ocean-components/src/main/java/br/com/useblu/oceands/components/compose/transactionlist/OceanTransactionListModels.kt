@@ -110,3 +110,22 @@ data class OceanTransactionListChildItem(
     /** `null` = `Interface/Light/Down` (child default); any value overrides it. */
     val iconColor: TransactionListIconColor? = null
 )
+
+/**
+ * Figma `Caption` of the Transaction List Read Only and of the main row of the Transaction List
+ * Expandable (MR-1138). The caption text still comes from `ContentListStyle.*.caption`.
+ */
+enum class TransactionListCaptionLayout {
+    /** The caption is the third line of the text column, up to two lines, then an ellipsis (default). */
+    Inline,
+
+    /**
+     * The caption leaves the text column and goes to a row of its own below the main row, aligned
+     * with the start of the text (after the icon, when there is one) and running to the end
+     * margin. It is shown whole, wrapping as needed (also inside a code without spaces), with no
+     * line limit nor ellipsis, and it is selectable (long press to copy). The end side shows only
+     * the value: the `tag` and the `additionalData` of `ContentListStyle.Amount` are never drawn,
+     * even when passed. The loading state is the same as [Inline].
+     */
+    FullWidth
+}

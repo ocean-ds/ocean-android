@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -33,20 +34,24 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import br.com.useblu.oceands.components.compose.ContentListSize
 import br.com.useblu.oceands.components.compose.ContentListStyle
+import br.com.useblu.oceands.components.compose.ContentListType
 import br.com.useblu.oceands.components.compose.OceanContentList
 import br.com.useblu.oceands.components.compose.OceanDivider
 import br.com.useblu.oceands.components.compose.OceanIcon
 import br.com.useblu.oceands.components.compose.OceanShimmering
+import br.com.useblu.oceands.components.compose.OceanText
 import br.com.useblu.oceands.components.compose.withTokens
 import br.com.useblu.oceands.model.compose.OceanIconModel
 import br.com.useblu.oceands.ui.compose.OceanBorderRadius
 import br.com.useblu.oceands.ui.compose.OceanColors
 import br.com.useblu.oceands.ui.compose.OceanSpacing
+import br.com.useblu.oceands.ui.compose.OceanTextStyle
 import br.com.useblu.oceands.ui.compose.borderBackground
 import br.com.useblu.oceands.utils.OceanIcons
 
@@ -60,6 +65,7 @@ internal object TransactionListTestTags {
     const val MENU = "transaction_list_menu"
     const val LEADING_ICON = "transaction_list_leading_icon"
     const val AMOUNT = "transaction_list_amount"
+    const val FULL_WIDTH_CAPTION = "transaction_list_full_width_caption"
 }
 
 private val LEADING_ICON_SIZE = 24.dp
@@ -414,6 +420,11 @@ private fun androidx.compose.foundation.layout.ColumnScope.TimelineLine(
 /**
  * Main row of the top-level items: 16dp padding, leading icon, Content and trailing slot with
  * gap [trailingGap] (12 for Read Only/Action, 16 for Selectable).
+ *
+ * With [captionLayout] [TransactionListCaptionLayout.FullWidth] (Read Only and Expandable only),
+ * the caption leaves the Content and goes to [FullWidthCaption] below the row, which loses its
+ * bottom padding; the Amount shows only the value (no Tag, no additional data). Loading and a
+ * blank caption keep the [TransactionListCaptionLayout.Inline] layout (still value only).
  */
 @Composable
 internal fun TransactionListMainRow(
@@ -426,7 +437,67 @@ internal fun TransactionListMainRow(
     density: TransactionListDensity = TransactionListDensity.Default,
     trailingGap: Dp = OceanSpacing.xxsExtra,
     endPadding: Dp = OceanSpacing.xs,
+    captionLayout: TransactionListCaptionLayout = TransactionListCaptionLayout.Inline,
     trailing: (@Composable () -> Unit)? = null
+) {
+    val isLoading = state == OceanTransactionListState.Loading
+    val fullWidth = captionLayout == TransactionListCaptionLayout.FullWidth
+    val caption = if (fullWidth && !isLoading) content.captionText() else ""
+
+    if (caption.isBlank()) {
+        MainRowLine(
+            modifier = modifier,
+            content = content,
+            amount = if (fullWidth) amount?.valueOnly() else amount,
+            icon = icon,
+            state = state,
+            iconColor = iconColor,
+            density = density,
+            trailingGap = trailingGap,
+            endPadding = endPadding,
+            bottomPadding = true,
+            trailing = trailing
+        )
+        return
+    }
+
+    Column(modifier = modifier.fillMaxWidth()) {
+        MainRowLine(
+            modifier = Modifier,
+            content = content.withoutCaption(),
+            amount = amount?.valueOnly(),
+            icon = icon,
+            state = state,
+            iconColor = iconColor,
+            density = density,
+            trailingGap = trailingGap,
+            endPadding = endPadding,
+            bottomPadding = false,
+            trailing = trailing
+        )
+        FullWidthCaption(
+            text = caption,
+            style = content.captionStyleOrNull(),
+            inactive = state == OceanTransactionListState.Disabled || content.isInactive(),
+            iconWidth = icon?.let { it.size ?: LEADING_ICON_SIZE },
+            density = density
+        )
+    }
+}
+
+@Composable
+private fun MainRowLine(
+    modifier: Modifier,
+    content: ContentListStyle,
+    amount: ContentListStyle.Amount?,
+    icon: OceanIconModel?,
+    state: OceanTransactionListState,
+    iconColor: TransactionListIconColor,
+    density: TransactionListDensity,
+    trailingGap: Dp,
+    endPadding: Dp,
+    bottomPadding: Boolean,
+    trailing: (@Composable () -> Unit)?
 ) {
     val enabled = state != OceanTransactionListState.Disabled
     val isLoading = state == OceanTransactionListState.Loading
@@ -435,12 +506,8 @@ internal fun TransactionListMainRow(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(
-                start = OceanSpacing.xs,
-                top = vertical,
-                bottom = vertical,
-                end = endPadding
-            ),
+            .padding(start = OceanSpacing.xs, top = vertical, end = endPadding)
+            .then(if (bottomPadding) Modifier.padding(bottom = vertical) else Modifier),
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (icon != null) {
@@ -465,6 +532,73 @@ internal fun TransactionListMainRow(
         }
     }
 }
+
+/**
+ * Caption row of [TransactionListCaptionLayout.FullWidth] (Figma frame `Caption`): 4dp on top,
+ * 16dp (8dp compact) at the bottom, 16dp on the sides; with an icon, a spacer of the icon width
+ * plus the 12dp gap aligns the text with the Content. The text is `captionBold` in
+ * `Interface/Dark/Down` (`Interface/Dark/Up` when inactive), whole and wrapping, and only it is
+ * inside a [SelectionContainer] (long press selects; tap and scroll go to the parent).
+ */
+@Composable
+private fun FullWidthCaption(
+    text: String,
+    style: TextStyle?,
+    inactive: Boolean,
+    iconWidth: Dp?,
+    density: TransactionListDensity
+) {
+    val bottom = if (density == TransactionListDensity.Compact) OceanSpacing.xxs else OceanSpacing.xs
+    val baseStyle = style ?: OceanTextStyle.captionBold
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(start = OceanSpacing.xs, top = OceanSpacing.xxxs, end = OceanSpacing.xs, bottom = bottom)
+            .testTag(TransactionListTestTags.FULL_WIDTH_CAPTION)
+    ) {
+        if (iconWidth != null) {
+            Spacer(modifier = Modifier.width(iconWidth))
+            Spacer(modifier = Modifier.width(OceanSpacing.xxsExtra))
+        }
+        SelectionContainer(modifier = Modifier.weight(1f)) {
+            OceanText(
+                text = text,
+                style = if (inactive) baseStyle.copy(color = OceanColors.interfaceDarkUp) else baseStyle
+            )
+        }
+    }
+}
+
+private fun ContentListStyle.captionText(): String = when (this) {
+    is ContentListStyle.Default -> caption
+    is ContentListStyle.Inverted -> caption
+    is ContentListStyle.Strikethrough -> caption
+    else -> ""
+}
+
+private fun ContentListStyle.captionStyleOrNull(): TextStyle? = when (this) {
+    is ContentListStyle.Default -> captionStyle
+    is ContentListStyle.Inverted -> captionStyle
+    is ContentListStyle.Strikethrough -> captionStyle
+    else -> null
+}
+
+private fun ContentListStyle.withoutCaption(): ContentListStyle = when (this) {
+    is ContentListStyle.Default -> copy(caption = "")
+    is ContentListStyle.Inverted -> copy(caption = "")
+    is ContentListStyle.Strikethrough -> copy(caption = "")
+    else -> this
+}
+
+/** Same rule as the Content: an explicit `Inactive` type greys the caption like `Disabled`. */
+private fun ContentListStyle.isInactive(): Boolean = when (this) {
+    is ContentListStyle.Default -> type == ContentListType.Inactive
+    is ContentListStyle.Inverted -> type == ContentListType.Inactive
+    else -> false
+}
+
+/** Rigid lock of [TransactionListCaptionLayout.FullWidth]: the end side shows only the value. */
+private fun ContentListStyle.Amount.valueOnly(): ContentListStyle.Amount = copy(tag = null, additionalData = "")
 
 /**
  * Kebab of the Menu type (Figma `_Contextual Menu`): `dotsVertical` 20dp centred in a 32dp round

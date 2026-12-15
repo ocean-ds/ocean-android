@@ -39,7 +39,7 @@
                 android:fontFamily="@font/font_family_base_regular"
                 android:text="@string/footer_capitals_metropolitan_regions"
                 android:textColor="@color/ocean_color_interface_dark_deep"
-                android:textSize="10sp" />
+                android:textSize="@dimen/ocean_font_size_xxxxs" />
 
             <TextView
                 android:id="@+id/telephone_other_regions"
@@ -58,7 +58,7 @@
                 android:fontFamily="@font/font_family_base_regular"
                 android:text="@string/footer_other_regions"
                 android:textColor="@color/ocean_color_interface_dark_deep"
-                android:textSize="10sp" />
+                android:textSize="@dimen/ocean_font_size_xxxxs" />
         </LinearLayout>
 
         <Space
@@ -96,7 +96,7 @@
                 android:fontFamily="@font/font_family_base_regular"
                 android:text="@string/footer_service_description"
                 android:textColor="@color/ocean_color_interface_dark_deep"
-                android:textSize="10sp" />
+                android:textSize="@dimen/ocean_font_size_xxxxs" />
         </LinearLayout>
     </LinearLayout>
 </layout>

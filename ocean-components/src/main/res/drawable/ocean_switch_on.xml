@@ -8,7 +8,7 @@
         android:width="20dp"
         android:height="20dp" />
     <stroke
-        android:width="4dp"
+        android:width="@dimen/ocean_border_width_thick"
         android:color="@color/ocean_color_complementary_pure" />
 
 </shape>

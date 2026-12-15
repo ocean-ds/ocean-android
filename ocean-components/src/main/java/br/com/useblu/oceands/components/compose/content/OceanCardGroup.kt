@@ -152,7 +152,7 @@ fun OceanCardGroup(
             modifier = Modifier
                 .padding(top = paddingTop)
                 .border(
-                    width = 1.dp,
+                    width = OceanBorderWidth.Hairline.value,
                     color = if (label.isBlank()) OceanColors.interfaceLightDown
                     else OceanColors.brandPrimaryUp,
                     shape = OceanBorderRadius.SM.allCorners.shape()

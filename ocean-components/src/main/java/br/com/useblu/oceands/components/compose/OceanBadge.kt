@@ -20,6 +20,7 @@ import br.com.useblu.oceands.model.Badge
 import br.com.useblu.oceands.model.OceanBadgeType
 import br.com.useblu.oceands.ui.compose.OceanColors
 import br.com.useblu.oceands.ui.compose.OceanFontFamily
+import br.com.useblu.oceands.ui.compose.OceanSpacing
 
 @Composable
 fun OceanBadge(
@@ -70,16 +71,16 @@ fun OceanBadge(
         if (size != OceanBadgeSize.Dot) {
             val horizontalPadding = when (size) {
                 OceanBadgeSize.Small -> when (count) {
-                    2 -> 4.dp
-                    3 -> 4.dp
+                    2 -> OceanSpacing.xxxs
+                    3 -> OceanSpacing.xxxs
                     else -> 5.dp
                 }
                 OceanBadgeSize.Medium -> when (count) {
                     2 -> 6.dp
-                    3 -> 4.dp
-                    else -> 8.dp
+                    3 -> OceanSpacing.xxxs
+                    else -> OceanSpacing.xxs
                 }
-                else -> 4.dp
+                else -> OceanSpacing.xxxs
             }
 
             Text(

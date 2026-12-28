@@ -43,6 +43,8 @@
   <item name="ocean_opacity_level_soft" type="dimen" format="float" category="opacity">0.24</item>
   <item name="ocean_opacity_level_light" type="dimen" format="float" category="opacity">0.16</item>
   <item name="ocean_opacity_level_semitransparent" type="dimen" format="float" category="opacity">0.08</item>
+  <string name="ocean_shadow_level_2_top" category="box-shadow">0 -8dp 16dp rgba(12, 13, 20, 0.08)</string>
+  <string name="ocean_shadow_level_2_bottom" category="box-shadow">0 8dp 16dp rgba(12, 13, 20, 0.08)</string>
   <dimen name="ocean_spacing_inline_xxxs" category="spacing">4dp</dimen>
   <dimen name="ocean_spacing_inline_xxs" category="spacing">8dp</dimen>
   <dimen name="ocean_spacing_inline_xxs_extra" category="spacing">12dp</dimen>

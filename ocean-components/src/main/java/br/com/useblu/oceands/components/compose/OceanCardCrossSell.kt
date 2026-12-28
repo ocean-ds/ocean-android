@@ -22,6 +22,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import br.com.useblu.oceands.ui.compose.OceanBorderRadius
+import br.com.useblu.oceands.ui.compose.OceanBorderWidth
 import br.com.useblu.oceands.ui.compose.OceanColors
 import br.com.useblu.oceands.ui.compose.OceanSpacing
 import br.com.useblu.oceands.ui.compose.OceanTextStyle
@@ -78,7 +79,7 @@ fun OceanCardCrossSell(
     Card(
         modifier = modifier,
         border = BorderStroke(
-            width = 1.dp,
+            width = OceanBorderWidth.Hairline.value,
             color = OceanColors.interfaceLightDown
         ),
         shape = OceanBorderRadius.SM.allCorners.shape(),

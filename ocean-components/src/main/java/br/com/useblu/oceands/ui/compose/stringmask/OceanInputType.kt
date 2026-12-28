@@ -8,10 +8,10 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import br.com.useblu.oceands.OceanDS
 import br.com.useblu.oceands.ui.compose.OceanColors
 import br.com.useblu.oceands.ui.compose.OceanFontFamily
+import br.com.useblu.oceands.ui.compose.OceanFontSize
 import java.math.BigDecimal
 import java.math.RoundingMode
 
@@ -62,7 +62,7 @@ sealed interface OceanInputType {
                 Text(
                     text = "R$",
                     style = TextStyle(
-                        fontSize = 16.sp,
+                        fontSize = OceanFontSize.xs,
                         color = OceanColors.interfaceDarkDeep,
                         fontFamily = OceanFontFamily.BaseRegular
                     ),

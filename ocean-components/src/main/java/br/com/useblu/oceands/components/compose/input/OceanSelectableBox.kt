@@ -24,6 +24,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import br.com.useblu.oceands.R
 import br.com.useblu.oceands.ui.compose.OceanBorderRadius
+import br.com.useblu.oceands.ui.compose.OceanBorderWidth
 import br.com.useblu.oceands.ui.compose.OceanColors
 
 @Preview
@@ -128,7 +129,7 @@ internal fun OceanSelectableBox(
             )
             .border(
                 border = BorderStroke(
-                    width = 1.dp,
+                    width = OceanBorderWidth.Hairline.value,
                     color = boxBorderColor
                 ),
                 shape = OceanBorderRadius.Tiny.allCorners.shape()

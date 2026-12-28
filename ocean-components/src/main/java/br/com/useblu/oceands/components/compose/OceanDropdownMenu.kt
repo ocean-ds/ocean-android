@@ -36,6 +36,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import br.com.useblu.oceands.ui.compose.OceanBorderRadius
+import br.com.useblu.oceands.ui.compose.OceanBorderWidth
 import br.com.useblu.oceands.ui.compose.OceanColors
 import br.com.useblu.oceands.ui.compose.OceanFontFamily
 import br.com.useblu.oceands.ui.compose.OceanFontSize
@@ -176,7 +177,7 @@ private fun OceanDropdown(
                 .wrapContentSize()
                 .border(
                     border = BorderStroke(
-                        width = 1.dp,
+                        width = OceanBorderWidth.Hairline.value,
                         color = if (errorText.isBlank()) OceanColors.interfaceLightDown
                         else OceanColors.statusNegativePure
                     ),
@@ -310,7 +311,7 @@ private fun OceanBottomSheetDropdown(
                 .padding(vertical = OceanSpacing.xxs)
                 .border(
                     border = BorderStroke(
-                        width = 1.dp,
+                        width = OceanBorderWidth.Hairline.value,
                         color = if (errorText.isBlank()) OceanColors.interfaceLightDown
                         else OceanColors.statusNegativePure
                     ),

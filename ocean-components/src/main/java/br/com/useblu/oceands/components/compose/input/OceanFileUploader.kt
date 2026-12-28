@@ -204,7 +204,7 @@ private fun SelectedFile(
                     borderRadius = OceanBorderRadius.SM.allCorners
                 )
                 .border(
-                    width = 1.dp,
+                    width = OceanBorderWidth.Hairline.value,
                     color = borderColor,
                     shape = OceanBorderRadius.SM.allCorners.shape()
                 )
